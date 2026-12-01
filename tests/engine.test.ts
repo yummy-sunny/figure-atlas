@@ -40,9 +40,18 @@ describe("figures", () => {
 });
 
 describe("questions", () => {
-  it("has 32 questions with 4 options each", () => {
-    expect(QUESTIONS).toHaveLength(32);
+  it("has 68 questions with 4 options each and unique ids and scenes", () => {
+    expect(QUESTIONS).toHaveLength(68);
     QUESTIONS.forEach((q) => expect(q.options).toHaveLength(4));
+    expect(new Set(QUESTIONS.map((q) => q.id)).size).toBe(QUESTIONS.length);
+    expect(new Set(QUESTIONS.map((q) => q.scene)).size).toBe(QUESTIONS.length);
+  });
+
+  it("each question offers four different primary dimensions", () => {
+    QUESTIONS.forEach((q) => {
+      const prim = q.options.map((o) => Object.keys(o.w).find((k) => o.w[k as keyof typeof o.w] === 2));
+      expect(new Set(prim).size, q.id).toBe(4);
+    });
   });
 
   it("primary weights are roughly balanced across dimensions", () => {
@@ -54,7 +63,9 @@ describe("questions", () => {
         counts[primary!] = (counts[primary!] || 0) + 1;
       }),
     );
-    DIM_IDS.forEach((d) => expect(counts[d] >= 12 && counts[d] <= 20).toBe(true));
+    // ideal is options / 8; allow ±25%
+    const ideal = (QUESTIONS.length * 4) / DIM_IDS.length;
+    DIM_IDS.forEach((d) => expect(counts[d] >= ideal * 0.75 && counts[d] <= ideal * 1.25, d).toBe(true));
   });
 });
 

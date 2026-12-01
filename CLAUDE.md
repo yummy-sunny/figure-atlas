@@ -14,7 +14,7 @@ dimension texts) was written fresh for this project. Do not copy content back fr
 
 ## Layout
 
-- `src/data/` — `dimensions.ts` (8 dims + per-dim archetype texts), `figures.ts` (44 figures, each with its own 8-dim `vec`), `questions.ts` (32 questions, 24 drawn per run)
+- `src/data/` — `dimensions.ts` (8 dims + per-dim archetype texts), `figures.ts` (44 figures, each with its own 8-dim `vec`), `questions.ts` (68 questions, 24 drawn per run; q33–q68 added 2026-12-01 so notes can use fresh questions)
 - `src/engine/` — pure logic, no DOM: `quiz.ts` (draw + shuffle, avoids recently seen via localStorage), `scoring.ts`, `matching.ts` (Pearson correlation on profile shape), `profile.ts` (report), `share.ts` (`?r=` result code)
 - `src/ui/` — tiny hyperscript `h()` helper, screens, SVG radar; `src/export/` — canvas poster + save/share
 - `scripts/build-single.mjs` — builds ONE self-contained HTML (inline CSS, classic IIFE script) to `历史人物测试.html` and `docs/index.html`
